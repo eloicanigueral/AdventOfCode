@@ -1,13 +1,23 @@
 #include <iostream>
+#include <fstream>
 #include <vector>
 #include <map>
 #include <algorithm> //to use sort
 
 using namespace std;
 
-vector<int> nums = {57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76};
+//vector<int> nums = {57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76}; //this was the example array
 
 int main() {
+    //for reading the array from a file
+    ifstream f("input.txt");
+    vector<int> nums;
+    int x;
+
+    while (f >> x) {
+        nums.push_back(x);
+    }
+
     map<int, int> result;
 
     for(int i=0; i<nums.size(); i++){
