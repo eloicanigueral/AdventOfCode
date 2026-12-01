@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <map>
+#include <algorithm> //to use sort
 
 using namespace std;
 
@@ -11,14 +12,19 @@ int main() {
 
     for(int i=0; i<nums.size(); i++){
         result[nums[i]]++; //it automatically creates the key if it doesn't exist, and then we set the value to 1 (with the ++)
-        cout<<"llegit"<<endl;
     }
 
-    //order here
+    //to order it we need to pass in to a vector and then sort it:
+    vector<pair<int, int>> v(result.begin(), result.end());
+    sort(v.begin(), v.end(), [](const pair<int, int> &a, const pair<int, int> &b){
+        if (a.second == b.second) return a.first < b.first;
+        return a.second>b.second;
+    });
 
-    for(map<int, int>::iterator it=result.begin(); it!=result.end(); it++){
+
+    for(vector<pair<int, int>>::iterator it=v.begin(); it!=v.end(); it++){
         cout<<it->first<< " - " << it->second << endl;
     }
 
-    //cout<< "multiplicacio = " << result[0]->first * result[1]->first * result[2]->first << endl;
+    cout<< "multiplicacio = " << v[0].first * v[1].first * v[2].first << endl;
 }
