@@ -6,20 +6,18 @@ char waypoint[6]={'r','o','y','g','b','v'};
 
 int main() {
     string input;
-    int pos=0; //claro aixo es la pos inicial.. nohauria d comptar....
+    int pos=0;
     int cnt=0;
     cin>>input;
     int llegit=0;
 
     while(llegit<input.size()) {
-        //pos++;
-        char c = input[llegit];
-        while(waypoint[pos] != input[llegit]){ //vale calro ara les lletres iguals les detecta juntes... i nopot ser... tipu bb no poden ser la mateixa posicio
+        do{ //this do while is for not counting the actual position we are in....
             cout<<endl<<"Buscant la lletra: '"<<input[llegit]<<"' i ara mateix a la pos: "<<pos<<"=="<<waypoint[pos]<<endl;
             pos++;
             if (pos==6) pos=0;
             cnt++;
-        }
+        } while(waypoint[pos] != input[llegit]);
         cout<<"lletra "<<input[llegit]<<" trobada al pas: "<<cnt<<endl;
         llegit++;
     }
@@ -45,7 +43,7 @@ int main() {
     //     cout<<"llegits: "<<llegit<<endl;
     // }
 
-    cout<<"Total distance is: "<<cnt<<endl;
+    cout<<endl<<endl<<"Total distance is: "<<cnt<<endl;
 
 
 }
