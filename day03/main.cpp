@@ -1,5 +1,4 @@
 #include <iostream>
-#include <string>
 #include <vector>
 #include <cmath>
 
@@ -18,30 +17,41 @@ int main() {
     cout<<"La mida del mapa és: "<<mida<<endl;
     int sum=0;
 
-    for (int i=0; i<map.size(); i++){ //passa per tots els elements de la llista
+    for (int i=0; i<map.size(); i++){ //passa per tots els elements de la llista (la ultima fila la podriem evitar... amb un -1? o no cal?) === posicio absoluta en el vector
         //si es un arbre.. mira el seu arbre mes proper, i mira si pot formar un quadrat
-        if (map[i]=='#'){
+        if (map[i]=='#'){ //primer si te alguna parella a la fila (necesari per un quadrat)
             
-            cout<<"arbre a la pos global: "<<i<<" que es a la fila: "<<i/mida<<" i a la columna: "<<i%mida<<endl;
+            //cout<<"arbre a la pos global: "<<i<<" que es a la fila: "<<i/mida<<" i a la columna: "<<i%mida<<endl;
 
-            for (int j=1; (i%mida)+j<mida; j++){ //miro desde la columna q estem, fins a la maxima (mida) //---------------- o aquest ooo el de lif de abaix ha de ser /....vale lu de el mig es pq m feia un (fora de rang nose com es diu en angles.. ara maxim vaig a la olumna maxima...).. a i jo m pesnsava que ++j (sumar abans).. es com fer un (i%mida)+1 ...
-                if (map[i+j]=='#'){ //vol dir que hem trobat una segona estrella horitzontalment (nhi pot haver mes...) (i = posicio absoluta en el vdecotr, aixi que i%mida ens dona la fila, i li sumem j (la columna))
-                    cout<<"N'hem trobat una!! a ["<<i/mida<<","<<j<<","<<map[i+j]<<"]"<<endl;
-                    sum++;
+            for (int j=1; (i%mida)+j<mida; j++){ //miro desde una columna mes de la que estiguem, fins a la maxima (la que estem+j, pq sino va fora de rang)
+                if (map[i+j]=='#'){ //vol dir que hem trobat una segona estrella horitzontalment (nhi pot haver mes...) (i = posicio absoluta en el vector, aixi que i%mida ens dona la fila, i li sumem j (la columna))
+            
+                    //cout<<"Hem trobat una parella!! a ["<<i/mida<<","<<j<<","<<map[i+j]<<"]"<<endl;
+
+                    int fila = i/mida;
+                    int col = j+(i%mida); //columna a on estava al princpi + el desplaçament
+                    int despl = j; // j es el que ens hem mogut respecte la posicio inicial
+
+                    //si hem trobat la parella, hem de "duplicar-nos enbaix..." la taula final seria:
+                    //   i                         i+j
+                    //
+                    //   i+(mida*despl)      i+((mida+despl)*despl)
+                    //  ve a ser el lloc on som + mogut despl cops abaix (mida)
+
+                    //amb numeros per a saber quines variables utilitzar
+                    // 0,0 (0)     0, 4 (4)
+                    // 4,0 (20)    4, 4 (24)
+                    //20 => i + (despl*mida)
+                    //24 => i + ((desp*mida)+despl)
+
+                    if((i+(despl*mida)+despl)<mida*mida && map[i+(despl*mida)]=='#' && map [i+((despl*mida)+despl)]=='#'){
+                        cout<<"Hem trobat un quadrat!!"<<endl;
+                        sum++;
+                    }
+
                 }
-                //per mirar horitzontalment si te un "gemelo" a x distancia, ii desprs he de mirar si enbaix a la mateixa distancia tb hi ha
-                //a baix seria una cosa com (hauria d saber la mida horitzontal i verttical de la "matriu", com q es un quadrat aliugal dividint la size entre 2 i es lu mateix no??)
-                //a lu q anava, seria (n + dist)*dist (el quadrat seria:)
-                // n             n+dist
-                //n*dist         (n+dist)*dist
-    
-                //iiii j seria la dist
-    
-                //per tant a on trobi un arbre a distancia j pues mirar tot lu altre... claro seria un if aqui ja.. i si passa totes les proves pues +1, sino break.
-              //  if(map[j]){}
             }
         }
-        //si no estem en un arbre, no fa res
     }
     cout<<"Hi ha "<<sum<<" quadrats"<<endl;
 }
