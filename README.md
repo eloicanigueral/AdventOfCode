@@ -3,14 +3,15 @@
 Solucions en C++, fetes sense ajuda de la IA
 
 Segur que no són les solucions més òptimes ni eficients, però estic satisfet que han sortit de pensar i raonar, i no de preguntar a una màquina perquè ho resolgui per mi
+(Els README.md si que estan vibe-coded :(, més que res per en un futur accedir-hi i saber que què anava cada dia...)
 
 ## Dies
 
-[Dia 1](day01/) els 3 números més freqüents (`map` per comptar + `sort`)
-[Dia 2](day02/) 6 waypoints (chars) i cada lletra entrada ens mou fins al següent waypoint (de la lletra corresponent) (recorregut circular amb `%` + greedy)
-    - **Part 1:** calcular la distància total que fem -> avancem pas a pas fins trobar la lletra
+- [Dia 1](day01/) els 3 números més freqüents (`map` per comptar + `sort`) (llegim d'un fitxer)
+- [Dia 2](day02/) 6 waypoints (chars) i cada lletra entrada ens mou fins al següent waypoint (de la lletra corresponent) (recorregut circular amb `%` + greedy)
+    - **Part 1:** calcular la distància total que fem -> avancem pas a pas fins trobar la lletra (llegim d'un string)
     - **Part 2:** reordenar les lletres per el camí més llarg possible -> a cada pas triem la lletra que el fa avançar més lluny (distància 6, 5, 4...) i ja no la reutilitzo (comptador amb `map`)
-[Dia 3](day03/) graella d'arbres (`#`): comptar quadrats alineats amb els eixos. Cerco parelles d'arbres a la mateixa fila i miro si a sota, a la mateixa distància, n'hi ha dues més. Mapa guardat en un vector pla (`fila = i / n`, `col = i % n`)
+- [Dia 3](day03/) graella d'arbres (`#`): comptar quadrats alineats amb els eixos. Cerco parelles d'arbres a la mateixa fila i miro si a sota, a la mateixa distància, n'hi ha dues més. Mapa guardat en un vector pla (`fila = i / n`, `col = i % n`) (llegim per caràcters fins trobar '!')
 
 ## Compilar
 Dins la carpeta:

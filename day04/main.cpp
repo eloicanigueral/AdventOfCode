@@ -6,8 +6,14 @@ using namespace std;
 
 vector<string> barcode; //la llargada de la string nose si aqui o al for accedint amb chars...
 
+//IDEA INICIAL:
+//per a cada linia he d detetctar la senefa iiii  escriure-la lu mes "curta" possible....
+//detectar quan es repeteixen elements...
+//si hi ha un interrogant puc posar el que sigui (intentar tornar a comencar la "senefa" i comprovar que vaigi bé amb tot)
+//a la mesura q vaigi guardant/llegint la string m guardo una variable amb la llargaria d'aquest...:
+
 int main(){
-    ifstream f("input.txt");
+    ifstream f("input1.txt");
     string in;
 
     while (f>>in) {
@@ -15,51 +21,72 @@ int main(){
     }
 
     int i=0;
+    int total=0;
     while (i<barcode.size()){ //mida del vector
-        //per a cada linia he d detetctar la senefa iiii  escriure-la lu mes "curta" possible....
-        //detectar quan es repeteixen elements...
-        //si hi ha un interrogant puc posar el que sigui (intentar tornar a comencar la "senefa" i comprovar que vaigi bé amb tot)
-        //a la mesura q vaigi guardant/llegint la string m guardo una variable amb la llargaria d'aquest...:
-        int n=0;// vale aliugal no cal i podem fer senefa.size()
-        int m_act=0; //aquesta mida actual avanca tot el rato.....
-        vector<char> senefa; //en aqueest guardem la senefa per saber lu que portem..... iii en cas que estiguem a un bucle pues llegijm nomes fins a senefa[m_min];
-        int m_min=0; //la mida minima que podem tenir (act avanca pero si estem en una senefa pues no cal....)
-        //calr nose si un for o un while o que pero que pugui accedir a barcode[n]... i a dins fer n++.. pero nose com detectar quan ja no espot...
-        string p = barcode[i];
-        //cout<<"senefa: ";
-        while(m_act<p.size()){ //raarete pero es string[m_act] per llegir un char //aaa el .size existeix?? no sabia //mida de l'string
-            char c = p[m_act];
-            //cout<<c;
-            senefa.push_back(c); //nose si ferho aqui oo a dins.. pq calr si es ? que fem? afegim ?.... l'interrogant no l'hauria d posar...
-            if(c=='?'){
-                //clar pot ser q ho trobi al pirncipi o ooo entre mig...
-                     //en aquest cas jo no "faria res.." llegiria lu q m queda i llavors ja miro que en faig... o que?
-                     //ii potser hauria d ser recursiu no??? o fumada?
-            } else{
-                //vol dir que es una lletra...
-                bool sen = true; //si fa senefa... true
-                int j = 0; //per mirar tots els llegits
-                int z = 0; //per comprovar si fa senefa
-                while(j<m_act && z<m_min && sen){
-                    if(senefa[z]!=senefa[j]) sen = false; //emm vale.. clar si si ha ?... he de posrane una pq ha d tenir una senefa o algo...
 
+        vector<char> senefa; //en aqueest guardem l'string char per char..... iii en cas que estiguem a un bucle pues llegijm nomes fins a senefa[m_min];?
+        int m_act=0; //aquesta mida actual avanca tot el rato..... es la posicio
+        int m_min=1; //la mida minima que podem tenir (act avanca pero si estem en una senefa pues no cal....), comenca a 1 pq hi ha d'haver un char com a minim...
+
+        string p = barcode[i]; //l'string sencer
+        vector<char> patro; //la minima solucio, per posar possibles lletres a ?
+
+        while (m_act<p.size()){
+
+            senefa.push_back(p[m_act]); //posem el caracter actual al vector...
+
+            bool sen; //per saber si hi ha sanefa o no
+            do{
+                sen=true; //comencem acceptant que si...
+                patro = vector<char>(m_min, '?'); //crea un nou vector per a cada volta ja que m_min pot augmentar
+                int j=0;
+                while(sen && j<=m_act){
+                    char c=senefa[j]; //el caracter que estem mirant
+                    if (c!='?'){ //si NO és un interrognat... guardar i tractar la lletra
+                        int z = j%m_min; //xungo... (la vd que chat :(...) seria a quina posicio quedaria del patro.. tipu la posicio que mirem es la j, doncs a dins la "sanefa" que tenim ja marcada, 
+                        //aquesta correspondria a la posicio j%m_min (la resta... si dividisim / son els cops que hi "apareixeria" doncs % ens dona la posicio pq es lu que es "passa" de mes)
+                        
+                        if (patro[z]=='?') patro[z]=c;//si en la nostra solucio, hi tenim un ? a la posicio, l'emplenem amb aquest
+                        else if (patro[z]!=c) sen=false; //sino (i tampoc es el mateix char), no es pot complir la sanefa
+                    } 
                     j++;
-                    z++;
-                    if(z==m_min) z=0; //per tornar a comencar la "senefa"
                 }
-                cout<<"una volta... resultat senefa = "<<sen<<endl;
-                if (!sen || m_min==z) { m_min=j+1; //vale lif aquest esta malamen pq si es la pirmera m_min  sera == j i hauria d sumar
-                }
-            }
+                if(!sen) m_min++; //si no sha pogut complir la sanefa, hem d'ampliar la "mida"
+            } while (!sen); //repetir fins a trobar una mida "acceptable" i minima (tot i que pot ser que m_min=m_act)
+            
 
-            cout<<"senefa minima: ";
-            for(int j = 0; j<m_min; j++) cout<<senefa[j];
+            //primer esquema aqui.... no funciona:
+            // if(c=='?'){
+            //     //clar pot ser q ho trobi al pirncipi o ooo entre mig...
+            //          //en aquest cas jo no "faria res.." llegiria lu q m queda i llavors ja miro que en faig... o que?
+            //          //ii potser hauria d ser recursiu no??? o fumada?
+            // } else{
+            //     //vol dir que es una lletra...
+            //     bool sen = true; //si fa senefa... true
+            //     int j = 0; //per mirar tots els llegits
+            //     int z = 0; //per comprovar si fa senefa
+            //     do{
+            //         if(senefa[z]!=senefa[j]) sen = false; //emm vale.. clar si si ha ?... he de posrane una pq ha d tenir una senefa o algo...
+
+            //         j++;
+            //         z++;
+            //         cout<<"una volta... resultat senefa = "<<sen<<endl;
+            //         if (!sen || (j>m_min)) m_min++; //vale lif aquest esta malamen pq si es la pirmera m_min  sera == j i hauria d sumar
+            //         if(z>m_min) z=0; //per tornar a comencar la "senefa"
+            //     }while(j<m_act && sen);
+            
+            // }
+            //fins aaaqui
+
+            cout<<"senefa minima: "<<m_min<< " ==> ";
+            for(int k=0; k<m_min; k++) cout<<patro[k];
             cout<<endl;
 
             m_act++;
         }
         cout<<endl;
         i++;
+        total+=m_min;
 
 
         //que fer si comenca amb un interrogant?? he de fer algo tipu backtracking no???....
@@ -72,6 +99,6 @@ int main(){
 
     }
 
-
+    cout<<"El minim total és: "<<total<<endl;
 
 }
