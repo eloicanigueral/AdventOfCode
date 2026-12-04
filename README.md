@@ -3,7 +3,7 @@
 Solucions en C++, fetes sense ajuda de la IA
 
 Segur que no són les solucions més òptimes ni eficients, però estic satisfet que han sortit de pensar i raonar, i no de preguntar a una màquina perquè ho resolgui per mi
-(Els README.md si que estan vibe-coded :(, més que res per en un futur accedir-hi i saber que què anava cada dia...)
+(Els README.md si que estan vibe-coded :(  (però revisats i arreglats), més que res per en un futur accedir-hi i saber que què anava cada dia...)
 
 ## Dies
 
@@ -12,13 +12,13 @@ Segur que no són les solucions més òptimes ni eficients, però estic satisfet
     - **Part 1:** calcular la distància total que fem -> avancem pas a pas fins trobar la lletra (llegim d'un string)
     - **Part 2:** reordenar les lletres per el camí més llarg possible -> a cada pas triem la lletra que el fa avançar més lluny (distància 6, 5, 4...) i ja no la reutilitzo (comptador amb `map`)
 - [Dia 3](day03/) graella d'arbres (`#`): comptar quadrats alineats amb els eixos. Cerco parelles d'arbres a la mateixa fila i miro si a sota, a la mateixa distància, n'hi ha dues més. Mapa guardat en un vector pla (`fila = i / n`, `col = i % n`) (llegim per caràcters fins trobar '!')
-- [Dia 4](day04/): 
-    - **Part 1:** trobar la sanefa més curta que els reprodueix repetida. Vaig llegint lletra a lletra (hi ha `?`, que son "comodins") i, si la llargada actual no encaixa, l'augmento i recomprovo. `patro` guarda una lletra per posició (`j % llargada`) i els `?` s'ignoren
-    - **Part 2:**  tots els barcodes s'ajunten en un sol string (`+=`) i es busca una única sanefa mínima. Mateix algorisme, però lent.
+- [Dia 4](day04/): trobar la sanefa més curta que els reprodueix repetida, son barcodes de colors amb `?` com a "comodins"
+  - **Part 1:** una sanefa per barcode, es sumen les llargades. Vaig llegint lletra a lletra i, si la llargada actual no encaixa, l'augmento i recomprovo. `patro` guarda una lletra per posició (`j % llargada`) i els `?` s'ignoren
+  - **Part 2:** tots els barcodes s'ajunten en un sol string (`+=`) i es busca una única sanefa mínima. Mateix algorisme, però lent
 
 
 ## Compilar
-Dins la carpeta:
+Dins la carpeta del dia:
 
 ```
 g++ -o exe main.cpp
@@ -32,3 +32,4 @@ g++ -o exe main.cpp
 - Bucles (`for`, `while`, `do while`) i `break` (d2)
 - Algorismes greedy i recorreguts circulars (d2)
 - Graelles 2D en un vector pla (`/` i `%`) (d3)
+- `string` amb `.size()`, `+=`, i patrons que es repeteixen amb `%` (d4)
