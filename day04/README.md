@@ -95,3 +95,58 @@ g++ -o exe main.cpp
 
 - No és l'enfocament més eficient (recomprova tot el prefix a cada lletra), però és correcte i prou ràpid.
 - Una alternativa és provar cada llargada `p = 1, 2, 3...` directament sobre el barcode sencer.
+
+# Advent of Code · Dia 4 · Part 2
+
+Ara tots els barcodes s'ajunten en **un sol string gegant** i cal trobar la sanefa més curta que, repetida, el reprodueix (els `?` poden ser qualsevol color). La resposta és la llargada d'aquesta sanefa.
+
+## Diferència amb la part 1
+
+- Part 1: un `vector<string>`, una sanefa per cada barcode i es sumen les llargades.
+- Part 2: un únic string, una sola sanefa i el resultat és directament `m_min`.
+
+## Com ho he fet
+
+### Ajuntar l'entrada
+```cpp
+string p, in;
+while (f >> in) p += in;
+```
+`+=` enganxa cada línia al final de `p`. No fa falta separador: ara és un sol barcode.
+
+### Buscar la sanefa
+Mateixa idea que la part 1:
+- `m_act`: índex de la lletra que llegeixo.
+- `m_min`: llargada mínima de la sanefa (comença a 1).
+- `patro`: una lletra per posició de la sanefa, inicialment `?` ("encara no ho sé").
+
+Per cada lletra nova es comprova tot el llegit: la posició `j` ha de coincidir amb `patro[j % m_min]`. Si hi ha contradicció, `m_min++` i es torna a comprovar des de zero. Els `?` s'ignoren.
+
+### Resultat
+Al final, `m_min` és la mida mínima de la sanefa de tot el string.
+
+## Compilar i executar
+
+```
+g++ -o exe main.cpp
+./exe
+```
+
+`input.txt` ha d'estar a la carpeta des d'on s'executa.
+
+## Eficiència
+
+Funciona, però és **lent** amb l'string gran:
+- A cada lletra es recomprova tot el prefix (quadràtic).
+- El `cout` dins el bucle imprimeix `m_min` lletres a cada volta, i això és el que més tarda.
+
+Possibles millores:
+- Treure el `cout` de dins el bucle (només imprimir al final).
+- Mantenir `patro` entre voltes i comprovar només la lletra nova (`patro[m_act % m_min]`), reconstruint-lo només quan hi ha contradicció.
+- Usar `p[j]` directament en lloc de la còpia `senefa`.
+
+## Què he après
+
+- Concatenar strings amb `+=`.
+- Reaprofitar una solució per a un problema lleugerament diferent.
+- Que el codi correcte pot ser massa lent, i que la impressió per pantalla també té cost.
