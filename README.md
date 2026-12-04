@@ -12,6 +12,8 @@ Segur que no són les solucions més òptimes ni eficients, però estic satisfet
     - **Part 1:** calcular la distància total que fem -> avancem pas a pas fins trobar la lletra (llegim d'un string)
     - **Part 2:** reordenar les lletres per el camí més llarg possible -> a cada pas triem la lletra que el fa avançar més lluny (distància 6, 5, 4...) i ja no la reutilitzo (comptador amb `map`)
 - [Dia 3](day03/) graella d'arbres (`#`): comptar quadrats alineats amb els eixos. Cerco parelles d'arbres a la mateixa fila i miro si a sota, a la mateixa distància, n'hi ha dues més. Mapa guardat en un vector pla (`fila = i / n`, `col = i % n`) (llegim per caràcters fins trobar '!')
+- [Dia 4](day04/): trobar la sanefa més curta que els reprodueix repetida. Vaig llegint lletra a lletra (hi ha `?`, que son "comodins") i, si la llargada actual no encaixa, l'augmento i recomprovo. `patro` guarda una lletra per posició (`j % llargada`) i els `?` s'ignoren
+
 
 ## Compilar
 Dins la carpeta:
