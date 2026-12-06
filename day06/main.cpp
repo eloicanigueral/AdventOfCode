@@ -2,6 +2,7 @@
 #include <fstream>
 #include <map>
 #include <set>
+#include <vector>
 
 
 using namespace std;
@@ -31,11 +32,29 @@ int main(){
         }
     }
 
+    //aqui un for i els q tenen grau  <4.. borrarlos...
+    while(graella.size()>1){
+        vector<int> borrar; //elements a borrar...
 
+        for(map<int, set<int>>::iterator it = graella.begin(); it!=graella.end(); it++){
+            if(it->second.size()<4) borrar.push_back(it->first); //borrar totes les vores (els q no tenen grau 4...)
+        }
 
-    for(map<int, set<int>>::iterator it = graella.begin(); it!=graella.end(); it++){
-        cout<<it->first<<" : "<<it->second.size()<<endl;
+        //treure de cada "node" els vertexs borrats, i aixi disminueixen tb el grau
+        for(int i=0; i<borrar.size(); i++){ //per cada element a borrar...
+            int n = borrar[i]; //numero/vertex/node a borrar
+
+            for(set<int>::iterator it=graella[n].begin(); it!=graella[n].end(); it++){ //agafant els seus veins... li treiem
+                graella[*it].erase(n); //it és l'iterador (que recorrer els veins (el set) de n (numero a eliminar))
+                //per tant *it el valor/node al qual hem de restar un"grau"
+                //aixi que busquem graella[vei_de_n] i esborrem la n del seu set
+            }
+            graella.erase(n); //borar l'element de la graella...
+        }
     }
+
+
+        cout<<graella.begin()->first<<endl;
 
 
 
